@@ -3,6 +3,7 @@ import model.Book;
 import model.Library;
 
 import java.time.LocalDate;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -30,20 +31,24 @@ public class Main {
 
         Library[] libraries = {library1,library2,library3};
 
-        System.out.print("Напишите id Библиотеки чтобы найти книгу; ");
-        int libraryId = new Scanner(System.in).nextInt();
+        try {
+            System.out.print("Напишите id Библиотеки чтобы найти книгу; ");
+            int libraryId = new Scanner(System.in).nextInt();
 
-        Book[] books = getBooksByLibraryId(libraryId,libraries).getBooks();
+            Book[] books = getBooksByLibraryId(libraryId,libraries).getBooks();
 
-        if (books != null) {
-            for (Book b : books) {
-                System.out.println(b);
+            if (books != null) {
+                for (Book b : books) {
+                    System.out.println(b);
+                }
+            } else {
+                System.out.println("Библиотека не найдена! ");
             }
-        } else {
-            System.out.println("Библиотека не найдена! ");
+        }catch (NullPointerException e){
+            System.out.println("в библиотеке не найден книги! ");
+        }catch (InputMismatchException e) {
+            System.out.println("Ошыпка ведите число!");
         }
-
-
     }
     public static Library getBooksByLibraryId(long libraryId,Library[] libraries){
         for (Library library: libraries){
